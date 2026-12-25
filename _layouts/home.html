@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<div class="woor-home">
+  {% if paginator.page == 1 or paginator.page == nil %}
+    <header class="woor-home-intro">
+      <h1>你好，我是{{ site.title | escape }}。</h1>
+      <p>记录技术实践、学习过程与个人思考。</p>
+    </header>
+  {% endif %}
+
+  <section aria-label="最新文章" class="woor-latest">
+    <div class="woor-section-heading">
+      <h2>最新文章</h2>
+      <div class="woor-list-links">
+        <a href="{{ '/tech/' | relative_url }}">技术</a>
+        <a href="{{ '/life/' | relative_url }}">随笔</a>
+      </div>
+    </div>
+    {% assign home_posts = paginator.posts | default: site.posts %}
+    {% include woor-post-list.html posts=home_posts %}
+  </section>
+
+  {% if paginator.total_pages > 1 %}
+    {% include post-paginator.html %}
+  {% endif %}
+</div>

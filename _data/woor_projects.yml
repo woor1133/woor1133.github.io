@@ -1,0 +1,7 @@
+# Home sidebar: only projects with actual published articles are shown.
+- name: CS144
+  tag: CS144
+  summary: 计算机网络协议栈
+- name: xv6
+  tag: xv6
+  summary: 操作系统内核实验

@@ -1,0 +1,26 @@
+<section class="woor-project-panel mb-4" aria-label="精选项目">
+  <h2 class="panel-heading woor-panel-heading">精选项目</h2>
+  {% for project in site.data.woor_projects %}
+    {% assign project_posts = site.tags[project.tag] | where_exp: 'item', 'item.hidden != true' %}
+    {% if project_posts.size > 0 %}
+      {% assign project_url = project.tag | slugify | url_encode | prepend: '/tags/' | append: '/' %}
+      <a class="woor-project-item" href="{{ project_url | relative_url }}">
+        <i class="far fa-folder" aria-hidden="true"></i>
+        <span>
+          <strong>{{ project.name | escape }}</strong>
+          <small>{{ project.summary | escape }} · {{ project_posts.size }} 篇</small>
+        </span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</section>
+
+{% assign recent_entries = site.posts | where_exp: 'item', 'item.hidden != true' | sort: 'last_modified_at', 'first' | reverse %}
+<section class="woor-recent-panel mb-4">
+  <h2 class="panel-heading woor-panel-heading">最近更新</h2>
+  <ul class="list-unstyled">
+    {% for entry in recent_entries limit: 5 %}
+      <li class="mb-2"><a href="{{ entry.url | relative_url }}">{{ entry.title | default: entry.slug | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

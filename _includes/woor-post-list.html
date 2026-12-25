@@ -1,0 +1,34 @@
+{% assign woor_entries = include.posts | where_exp: 'item', 'item.hidden != true' %}
+<div class="woor-post-list">
+  {% assign woor_count = 0 %}
+  {% for entry in woor_entries %}
+    {% assign woor_kind = 'tech' %}
+    {% if entry.section == 'life' or entry.categories contains '生活' or entry.categories contains '随笔' or entry.categories contains '非技术' or entry.categories contains 'life' %}
+      {% assign woor_kind = 'life' %}
+    {% endif %}
+    {% if include.section and include.section != woor_kind %}
+      {% continue %}
+    {% endif %}
+    {% assign woor_count = woor_count | plus: 1 %}
+    {% assign woor_title = entry.title | default: entry.slug | default: '未命名文章' %}
+    {% assign woor_summary = entry.description | default: entry.excerpt | strip_html | strip_newlines | strip | truncate: 140 %}
+    <article class="woor-post-item">
+      <h3 class="woor-post-title"><a href="{{ entry.url | relative_url }}">{{ woor_title | escape }}</a></h3>
+      {% if woor_summary != empty %}
+        <p class="woor-post-summary">{{ woor_summary | escape }}</p>
+      {% endif %}
+      <div class="woor-post-meta">
+        <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y.%m.%d' }}</time>
+        <a href="{{ woor_kind | prepend: '/' | append: '/' | relative_url }}">{% if woor_kind == 'life' %}随笔{% else %}技术{% endif %}</a>
+        {% for tag in entry.tags %}
+          {% assign woor_tag_url = tag | slugify | url_encode | prepend: '/tags/' | append: '/' %}
+          <a href="{{ woor_tag_url | relative_url }}">{{ tag | escape }}</a>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+  {% if woor_count == 0 %}
+    <p class="woor-empty">暂无文章。</p>
+  {% endif %}
+</div>
+
