@@ -1,0 +1,41 @@
+name: Validate blog redesign
+on:
+  push:
+    branches: [blog-redesign]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Build Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Check themed pages
+        run: |
+          test -s _site/index.html
+          test -s _site/tech/index.html
+          test -s _site/life/index.html
+          test -s _site/categories/index.html
+          test -s _site/tags/index.html
+          test -s _site/assets/css/jekyll-theme-chirpy.css
+          grep -q 'woor-home-intro' _site/index.html
+          grep -q 'woor-post-item' _site/index.html
+          grep -q -- '--woor-bg' _site/assets/css/jekyll-theme-chirpy.css
+      - name: Upload local-preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-redesign-preview
+          path: _site/
+          retention-days: 7
